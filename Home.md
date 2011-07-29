@@ -80,6 +80,15 @@ Maven CRX Plugin can be configured using `<configuration>` element (see _Usage_ 
 _Please note that it is always possible to override those parameters from command line by referencing a system property that user can provide using `-D` option. Every such a parameter should be proceed by a `crx.` prefix,
 i.e.: `mvn ... crx:install -Dcrx.password=secure`_
 
+If your Maven instance reports that `No plugin found for prefix 'crx'` you may need to add following elements to `~/.m2/settings.xml` file:
+
+    <settings>
+    (...)
+      <pluginGroups>
+        <pluginGroup>com.cognifide.maven.plugins</pluginGroup>
+      </pluginGroups>
+    </settings>
+
 ## Goal: crx:upload
 
 The **upload** goal simply uploads specified file to the running instance of CRX repository. In most cases it would be any artifact build by Maven in proceeding goal: a jar file or zip package. Proper file can be selected using `<package.file>` configuration element, i.e.: `<packageFileName>${project.build.directory}/${project.build.finalName}.zip</packageFileName>`.

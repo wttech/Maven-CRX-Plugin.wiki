@@ -62,7 +62,7 @@ To use the plugin, add the following definition to your parent pom.xml and/or in
 
 _It is recommended that you extract the URL, user and password values into a separate properties and store them in the `~/.m2/settings.xml` file - so that each developer can have independent configuration(s)._
 
-h2. Configuration
+## Configuration
 
 Maven CRX Plugin can be configured using `<configuration>` element (see _Usage_ sample above) with following tags:
 

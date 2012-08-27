@@ -1,12 +1,13 @@
 ## Introduction
 
-This document describes a [Maven](http://maven.apache.org) plugin used for uploading and installing artifacts to a running [CRX](http://www.day.com/day/en/products/crx.html) 2.1 or better based application (like Adobe CQ5) using official [CRX API](http://dev.day.com/content/docs/en/crx/current/how_to/package_manager.html#Package%20Manager%20HTTP%20Service%20API). Thanks to that feature, development process can be automated up to the deployment step of final application which makes developer's work more easy. The plugin is able to detect subtle errors (such as xml parsing exception) during package installation. It was tested with CQ 5.4 (CRX 2.2) and therefore it should be tested before using it with other versions/applications (mainly due to the detection of errors based on the html parsing).
+This document describes a [Maven](http://maven.apache.org) plugin used for uploading, installing and replicating artifacts to a running [CRX](http://www.day.com/day/en/products/crx.html) 2.1 or better based application (like Adobe CQ5) using official [CRX API](http://dev.day.com/content/docs/en/crx/current/how_to/package_manager.html#Package%20Manager%20HTTP%20Service%20API). Thanks to that feature, development process can be automated up to the deployment step of final application which makes developer's work more easy. The plugin is able to detect subtle errors (such as xml parsing exception) during package installation. It was tested with CQ 5.4 (CRX 2.2) and CQ 5.5 (CRX 2.3).
 
 Maven CRX Plugin provides the following goals:
 <table>
   <tr><th>Goal</th><th>Description</th></tr>
   <tr><td>crx:upload</td><td>Uploads a selected artifact to a running CRX instance</td></tr>
   <tr><td>crx:install</td><td>Installs previously uploaded artifact in a running CRX instance (invokes crx:upload goal before running itself)</td></tr>
+  <tr><td>crx:activate</td><td>Activates (replicates and installs) previously uploaded artifact on all publish instances (requires CRX 2.3 / CQ 5.5)</td></tr>
 </table>
 
 ## Installation
@@ -35,7 +36,7 @@ To use the plugin, add the following definition to your parent pom.xml and/or in
         <plugin>
           <groupId>com.cognifide.maven.plugins</groupId>
           <artifactId>maven-crx-plugin</artifactId>
-          <version>1.0.0</version>
+          <version>1.0.3</version>
           <configuration>
             <skip>true</skip>      <!-- We may want to disable this plugin in parent POM -->
           </configuration>
@@ -48,7 +49,7 @@ To use the plugin, add the following definition to your parent pom.xml and/or in
           <plugin>
             <groupId>com.cognifide.maven.plugins</groupId>
             <artifactId>maven-crx-plugin</artifactId>
-            <version>1.0.0</version>
+            <version>1.0.3</version>
             <configuration>        <!-- See 'Configuration' section below for more options -->
               <url>http://crx-machine:5402</url>
               <user>${crx.username}</user>
@@ -109,3 +110,13 @@ Please note that before running this goal, **upload** goal is always being invok
 You can invoke **install** goal by running following command:
 
     mvn clean package assembly:single crx:install
+
+## Goal: crx:activate
+
+The **activate** goal sends request to running instance of CRX repository to replicate and install previously uploaded package on publish instances. Please note that before running this goal, **upload** and **install** goals are always invoked to ensure that there is already a proper package installed. The **activate** goal is only supported by CRX 2.3 (CQ 5.5).
+
+### Use
+
+You can invoke **activate** goal by running following command:
+
+    mvn clean package assembly:single crx:activate

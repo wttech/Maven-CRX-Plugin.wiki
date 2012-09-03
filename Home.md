@@ -12,7 +12,13 @@ Maven CRX Plugin provides the following goals:
 
 ## Installation
 
-Since the plugin is not deployed on any public remote Maven location yet, you need to install it manually on local or some dedicated for your organisation repository. To do so, you should:
+### Using Maven repository
+
+Since version 1.0.2 Maven CRX Plugin is available in official remote Maven repository. To start using it simply add proper configuration tag in your pom.xml. See usage section.
+
+### Manual installation
+
+Also, you can always build it by yourself and deploy it to your local Maven repository. To do so simply:
 
 Checkout the source code:
 
@@ -20,7 +26,7 @@ Checkout the source code:
     git clone git://github.com/Cognifide/Maven-CRX-Plugin.git
     cd Maven-CRX-Plugin
 
-Compile and install:
+Compile and install (or deploy):
 
     mvn clean package install
 

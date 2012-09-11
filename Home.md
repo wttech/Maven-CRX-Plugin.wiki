@@ -1,3 +1,5 @@
+# Maven CRX Plugin 1.0.3
+
 + [Introduction](#intr)
 + [Installation](#inst)
 + [Usage](#usg)

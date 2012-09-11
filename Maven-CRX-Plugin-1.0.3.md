@@ -1,4 +1,9 @@
-## Introduction
++ [Introduction](#intr)
++ [Installation](#inst)
++ [Usage](#usg)
++ [Configuration](#conf)
+
+## <a name="intr"></a>Introduction
 
 This document describes a [Maven](http://maven.apache.org) plugin used for uploading, installing and replicating artifacts to a running [CRX](http://www.day.com/day/en/products/crx.html) 2.1 or better based application (like Adobe CQ5) using official [CRX API](http://dev.day.com/content/docs/en/crx/current/how_to/package_manager.html#Package%20Manager%20HTTP%20Service%20API). Thanks to that feature, development process can be automated up to the deployment step of final application which makes developer's work more easy. The plugin is able to detect subtle errors (such as xml parsing exception) during package installation. It was tested with CQ 5.4 (CRX 2.2) and CQ 5.5 (CRX 2.3).
 
@@ -10,11 +15,13 @@ Maven CRX Plugin provides the following goals:
   <tr><td>crx:activate</td><td>Activates (replicates and installs) previously uploaded artifact on all publish instances (requires CRX 2.3 / CQ 5.5)</td></tr>
 </table>
 
-## Installation
+## <a name="inst"></a>Installation
+
+Plugin requires Maven 3.0.3 (or newer) to work (previous versions may work also, but they have not been tested).
 
 ### Using Maven repository
 
-Since version 1.0.2 Maven CRX Plugin is available in official remote Maven repository. To start using it simply add proper configuration tag in your pom.xml. See usage section.
+Since version 1.0.2 Maven CRX Plugin is available in official remote Maven repository (<http://search.maven.org/#search|ga|1|maven-crx-plugin>). To start using it simply add proper configuration tag in your pom.xml. See usage section.
 
 ### Manual installation
 
@@ -30,9 +37,9 @@ Compile and install (or deploy):
 
     mvn clean package install
 
-Provided that everything went right, plugin is now available for your Maven projects.
+Provided that build succeeded, plugin is now available for your Maven projects.
 
-## Usage
+## <a name="usg"></a>Usage
 
 To use the plugin, add the following definition to your parent pom.xml and/or in every submodule accordingly:
 
@@ -69,7 +76,7 @@ To use the plugin, add the following definition to your parent pom.xml and/or in
 
 _It is recommended that you extract the URL, user and password values into a separate properties and store them in the `~/.m2/settings.xml` file - so that each developer can have independent configuration(s)._
 
-## Configuration
+## <a name="conf"></a>Configuration
 
 Maven CRX Plugin can be configured using `<configuration>` element (see _Usage_ sample above) with following tags:
 

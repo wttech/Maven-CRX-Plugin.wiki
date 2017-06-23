@@ -1,4 +1,4 @@
-# Maven CRX Plugin 1.0.3
+# Maven CRX Plugin 1.0.4
 
 + [Introduction](#intr)
 + [Installation](#inst)
@@ -15,6 +15,7 @@ Maven CRX Plugin provides the following goals:
   <tr><td>crx:upload</td><td>Uploads a selected artifact to a running CRX instance</td></tr>
   <tr><td>crx:install</td><td>Installs previously uploaded artifact in a running CRX instance (invokes crx:upload goal before running itself)</td></tr>
   <tr><td>crx:activate</td><td>Activates (replicates and installs) previously uploaded artifact on all publish instances (requires CRX 2.3 / CQ 5.5)</td></tr>
+  <tr><td>crx:statusCheck</td><td>Checks status of CRX Package Manager service</td></tr>
 </table>
 
 ## <a name="inst"></a>Installation
@@ -51,7 +52,7 @@ To use the plugin, add the following definition to your parent pom.xml and/or in
         <plugin>
           <groupId>com.cognifide.maven.plugins</groupId>
           <artifactId>maven-crx-plugin</artifactId>
-          <version>1.0.3</version>
+          <version>1.0.4</version>
           <configuration>
             <skip>true</skip>      <!-- We may want to disable this plugin in parent POM -->
           </configuration>
@@ -91,6 +92,8 @@ Maven CRX Plugin can be configured using `<configuration>` element (see _Usage_ 
   <tr><td><code>force</code></td><td><code>true</code></td><td>Forces plugin to upload the artifact even there is already one with the same name in CRX repository.</td></tr>
   <tr><td><code>packageManagerSuffix</code></td><td><code>/crx/packmgr/service</code></td><td>An optional URL suffix which will be appended to the <code>url</code> for use as the real target URL of package manager. Current default value supports recent version of CRX API so there is no need to change it at the moment.</td></tr>
   <tr><td><code>skip</code></td><td><code>false</code></td><td>Indicates whether to skip this step even though it has been configured in the project to be executed.</td></tr>
+  <tr><td><code>retryCount</code></td><td><code>1</code></td><td>Defines how many times CRX Package Manager service status will be checked.</td></tr>
+  <tr><td><code>waitingTime</code></td><td><code>2000</code></td><td>Defines interval between each CRX Package Manager service call.</td></tr>
 </table>
 
 _Please note that it is always possible to override those parameters from command line by referencing a system property that user can provide using `-D` option. Every such a parameter should be proceed by a `crx.` prefix,
@@ -135,3 +138,13 @@ The **activate** goal sends request to running instance of CRX repository to rep
 You can invoke **activate** goal by running following command:
 
     mvn clean package assembly:single crx:activate
+
+## Goal: crx:statusCheck
+
+The **statusCheck** goal sends request to running instance of CRX repository to check if CRX Package Manager service is running. This will allow to prevent situation when CRX package upload process failed because CRX Package Manager service is not available.
+
+### Use
+
+You can invoke **statusCheck** goal by running following command:
+
+    mvn clean package assembly:single crx:statusCheck
